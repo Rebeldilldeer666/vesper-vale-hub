@@ -1,3 +1,4 @@
+import re
 import os, json, subprocess, datetime, urllib.request
 
 BASE = os.path.expanduser("~/vesper-hub")
@@ -42,17 +43,33 @@ for k, v in default_state.items():
     if k not in state:
         state[k] = v
 
-# 2. CRAWL LIVE TRENDS (WITH FALLBACK)
+# 2. CRAWL LIVE TRENDS (REDDIT + GOOGLE TRENDS RSS FALLBACK)
 tags = ["#aigirl", "#virtualmodel", "#aiinfluencer", "#digitalmuse", "#vespervale", "#dezrebel"]
+posts = []
+try:
+    req = urllib.request.Request(
+        "https://google.com",
+        headers={"User-Agent": "DezRebelBrain/3.0"}
+    )
+    with urllib.request.urlopen(req, timeout=5) as resp:
+        xml = resp.read().decode("utf-8", errors="ignore")
+        titles = re.findall(r"<title>(.*?)</title>", xml)[1:6]
+        posts.extend([f"Trend: {t[:45]}" for t in titles if t])
+except Exception:
+    pass
+
 try:
     req = urllib.request.Request(
         "https://reddit.com",
-        headers={"User-Agent": "DezRebelBrain/2.0"}
+        headers={"User-Agent": "DezRebelBrain/3.0"}
     )
     with urllib.request.urlopen(req, timeout=5) as resp:
         raw = json.loads(resp.read().decode())
-        posts = [p["data"]["title"][:55] for p in raw.get("data", {}).get("children", [])]
+        posts.extend([p["data"]["title"][:55] for p in raw.get("data", {}).get("children", [])])
 except Exception:
+    pass
+
+if not posts:
     posts = ["Late night cyber aesthetic", "Digital muse behind the scenes", "AI creator workflow"]
 
 with open(TRENDS_FILE, "w") as f:
