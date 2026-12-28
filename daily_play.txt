@@ -1,0 +1,12 @@
+=== TODAY'S 15-MINUTE AUTONOMOUS CASH ROUTINE (MIDNIGHT CYBERPUNK) ===
+Live Hub: https://Rebeldilldeer666.github.io/vesper-vale-hub/ | Fanvue: https://fanvue.com[MIN 0–5: GENERATE & ANIMATE]
+  1. Paste Shot #1 & #2 from today_prompts.txt into your image generator.
+  2. Animate Shot #1 using Shot #5 (5-sec loop).
+
+[MIN 5–10: POST & ROUTE TRAFFIC]
+  3. Post the 5-sec loop to TikTok + IG Reels using today's hook from scripts.txt.
+  4. Post Shot #2 to Threads/FB with a 1-line question + link in comments.
+
+[MIN 10–15: CONVERT & LOG WINS]
+  5. Send today's scheduled message from mass_dm.txt on Fanvue.
+  6. Type 'win tiktok' or 'win ig sub' in Termux when clicks/subs hit so the site auto-ranks your winner.
