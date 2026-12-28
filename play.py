@@ -27,7 +27,7 @@ deadline = datetime.date(2026, 12, 31)
 days_left = max(0, (deadline - datetime.date.today()).days)
 now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
 
-hub_utm = f"https://github.io{top_ch}&utm_medium=bio"
+hub_utm = f"https://github.io/vesper-vale-hub/?utm_source={top_ch}&utm_medium=bio"
 fanvue_utm = f"https://fanvue.com{top_ch}&utm_medium=direct"
 ref_link = "https://fanvue.com/signup?referral=FV-1N4NQ2"
 
