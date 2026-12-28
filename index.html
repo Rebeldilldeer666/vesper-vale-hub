@@ -5,26 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vesper Vale | DezRebel Hub</title>
 <style>
-  body { background:#09090b; color:#f4f4f5; font-family:system-ui,sans-serif; text-align:center; padding:32px 16px; }
-  .card { max-width:440px; margin:0 auto; background:#18181b; border:1px solid #27272a; border-radius:16px; padding:24px; }
-  h1 { font-size:1.6rem; margin-bottom:4px; }
-  p { color:#a1a1aa; font-size:0.95rem; margin-bottom:20px; }
-  a.btn { display:block; background:#e11d48; color:#fff; text-decoration:none; font-weight:700; padding:14px; border-radius:10px; margin:12px 0; }
-  a.btn.alt { background:#27272a; border:1px solid #3f3f46; }
-  .foot { font-size:0.75rem; color:#71717a; margin-top:20px; }
+  body { background:#09090b; color:#f4f4f5; font-family:system-ui,-apple-system,sans-serif; text-align:center; padding:24px 14px; margin:0; }
+  .card { max-width:440px; margin:0 auto; background:#18181b; border:1px solid #27272a; border-radius:18px; padding:24px 18px; box-shadow:0 10px 30px rgba(225,29,72,0.18); }
+  .badge { display:inline-block; background:#e11d4822; color:#fb7185; border:1px solid #e11d4855; font-size:0.75rem; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+  h1 { font-size:1.75rem; margin:0 0 4px; }
+  p { color:#a1a1aa; font-size:0.92rem; margin:0 0 18px; }
+  a.btn, button.btn { display:block; width:100%; box-sizing:border-box; background:#e11d48; color:#fff; text-decoration:none; font-weight:700; font-size:1rem; padding:14px; border-radius:12px; margin:10px 0; border:none; cursor:pointer; }
+  a.btn.alt, button.btn.alt { background:#27272a; border:1px solid #3f3f46; }
+  .qr-box { margin:18px auto 8px; padding:12px; background:#fff; border-radius:12px; width:148px; height:148px; }
+  .qr-box img { width:100%; height:100%; display:block; }
+  .foot { font-size:0.75rem; color:#71717a; margin-top:16px; }
 </style>
 </head>
 <body>
   <div class="card">
+    <div class="badge">FOUNDING VIP VAULT &bull; DEC 31 CUTOFF</div>
     <h1>Vesper Vale</h1>
     <p>Official Hub &bull; Powered by DezRebel Media</p>
     <a class="btn" href="https://fanvue.comtiktok">Enter Vesper's VIP Fanvue</a>
     <a class="btn alt" href="https://beacons.ai/dezrebel">All Links &amp; Socials (Beacons)</a>
     <a class="btn alt" href="https://fanvue.com/signup?referral=FV-1N4NQ2">Launch Your AI Creator Page (Code: FV-1N4NQ2)</a>
-    <div style="margin:18px 0;padding:14px;background:#09090b;border:1px solid #27272a;border-radius:12px;">
-      <img src="https://qrserver.com" alt="Vesper Vale QR" style="border-radius:8px;margin-bottom:8px;">
-      <div style="font-size:0.8rem;color:#a1a1aa;">Scan or tap below to share Vesper Vale</div>
-      <button onclick="navigator.clipboard.writeText(window.location.href);this.innerText='Link Copied!';" style="margin-top:8px;background:#e11d48;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;">Copy Hub Link</button>
+    <button class="btn alt" onclick="navigator.clipboard.writeText(window.location.href);this.innerText='Hub Link Copied!'">Copy &amp; Share Hub Link</button>
+    <div class="qr-box">
+      <img src="https://qrserver.com" alt="Scan Vesper Vale Hub QR">
     </div>
     <div class="foot">Auto-synced by DezRebel Brain &bull; 2026-12-28 07:46:42</div>
   </div>

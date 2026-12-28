@@ -1,30 +1,33 @@
 {
+  "brand": "DezRebel Media",
   "persona": "Vesper Vale",
-  "referral_code": "FV-1N4NQ2",
   "deadline": "2026-12-31",
-  "generation": 3,
+  "referrals": 0,
   "channels": {
     "tiktok": {
       "clicks": 10,
       "subs": 2,
-      "weight": 41
+      "weight": 41.0
     },
     "instagram": {
       "clicks": 10,
       "subs": 1,
-      "weight": 26
+      "weight": 26.0
     },
     "threads": {
       "clicks": 10,
       "subs": 1,
-      "weight": 26
+      "weight": 26.0
     },
     "facebook": {
       "clicks": 5,
       "subs": 0,
-      "weight": 6
+      "weight": 6.0
     }
   },
+  "history": [],
+  "referral_code": "FV-1N4NQ2",
+  "generation": 3,
   "hooks": [
     {
       "id": "H2",
@@ -48,7 +51,6 @@
   "beacons_url": "https://beacons.ai",
   "live_hub": "https://github.io",
   "referral_url": "https://fanvue.com",
-  "brand": "DezRebel Media",
   "links": {
     "fanvue": "https://www.fanvue.com/vesper_vail",
     "beacons": "https://beacons.ai/dezrebel",
