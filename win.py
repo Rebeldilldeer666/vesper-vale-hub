@@ -1,31 +1,70 @@
-import sys, json, subprocess
+import os, sys, json, subprocess, datetime
 
-STATE_FILE = "data/state.json"
-if len(sys.argv) < 2:
-    print("Usage: win tiktok | win ig | win threads | win fb  (add 'sub' at the end for a paid subscriber!)")
-    sys.exit(0)
+BASE = os.path.expanduser("~/vesper-hub")
+STATE_FILE = os.path.join(BASE, "data", "state.json")
+os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
 
-mapping = {"tt": "tiktok", "tiktok": "tiktok", "ig": "instagram", "instagram": "instagram", "threads": "threads", "fb": "facebook", "facebook": "facebook"}
-ch = mapping.get(sys.argv[1].lower())
-if not ch:
-    print("Use: tiktok, ig, threads, or fb")
+CHANNELS = ["tiktok", "instagram", "threads", "facebook"]
+
+def load_state():
+    if os.path.exists(STATE_FILE):
+        try:
+            with open(STATE_FILE, "r") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {
+        "brand": "DezRebel Media",
+        "persona": "Vesper Vale",
+        "deadline": "2026-12-31",
+        "referrals": 0,
+        "channels": {c: {"clicks": 0, "subs": 0, "weight": 1.0} for c in CHANNELS},
+        "history": []
+    }
+
+if len(sys.argv) < 3:
+    print("Usage:")
+    print("  win <channel> click [count]   (e.g., win tiktok click 5)")
+    print("  win <channel> sub [count]     (e.g., win instagram sub)")
+    print("  win <channel> ref [count]     (logs FV-1N4NQ2 creator signup)")
+    print("Channels: tiktok, instagram, threads, facebook")
     sys.exit(1)
 
-is_sub = len(sys.argv) > 2 and sys.argv[2].lower().startswith("sub")
+ch = sys.argv[1].lower()
+action = sys.argv[2].lower()
+qty = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else 1
 
-with open(STATE_FILE, "r") as f:
-    state = json.load(f)
+if ch not in CHANNELS:
+    print(f"Unknown channel '{ch}'. Choose from: {', '.join(CHANNELS)}")
+    sys.exit(1)
 
-state["channels"].setdefault(ch, {"clicks": 0, "subs": 0})
-if is_sub:
-    state["channels"][ch]["subs"] += 1
-    state["channels"][ch]["clicks"] += 1
-    print(f"[+1 PAID SUB] Logged for {ch.upper()}! Re-ranking and deploying...")
+state = load_state()
+state.setdefault("channels", {c: {"clicks": 0, "subs": 0, "weight": 1.0} for c in CHANNELS})
+state["channels"].setdefault(ch, {"clicks": 0, "subs": 0, "weight": 1.0})
+state.setdefault("referrals", 0)
+state.setdefault("history", [])
+
+if action in ("click", "clicks", "c"):
+    state["channels"][ch]["clicks"] += qty
+    label = f"+{qty} click(s)"
+elif action in ("sub", "subs", "s"):
+    state["channels"][ch]["subs"] += qty
+    label = f"+{qty} subscriber(s)"
+elif action in ("ref", "referral", "r"):
+    state["referrals"] += qty
+    state["channels"][ch]["subs"] += qty
+    label = f"+{qty} creator referral(s) [FV-1N4NQ2]"
 else:
-    state["channels"][ch]["clicks"] += 1
-    print(f"[+1 CLICK] Logged for {ch.upper()}! Re-ranking and deploying...")
+    print("Action must be 'click', 'sub', or 'ref'.")
+    sys.exit(1)
+
+now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+state["history"].append({"time": now, "channel": ch, "event": label})
+state["history"] = state["history"][-50:]
 
 with open(STATE_FILE, "w") as f:
     json.dump(state, f, indent=2)
 
-subprocess.run(["python", "autopilot.py"], check=False)
+print(f"\n[WIN LOGGED] {ch.upper()} -> {label} @ {now}")
+print("Triggering DezRebel Brain to re-rank landing page & push live...\n")
+subprocess.run(["python", os.path.join(BASE, "dezrebel_brain.py")], check=False)
