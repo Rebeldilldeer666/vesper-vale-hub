@@ -1,0 +1,46 @@
+{
+  "persona": "Vesper Vale",
+  "referral_code": "FV-1N4NQ2",
+  "deadline": "2026-12-31",
+  "generation": 1,
+  "channels": {
+    "tiktok": {
+      "clicks": 10,
+      "subs": 2,
+      "weight": 2.5
+    },
+    "instagram": {
+      "clicks": 10,
+      "subs": 1,
+      "weight": 1.5
+    },
+    "threads": {
+      "clicks": 10,
+      "subs": 1,
+      "weight": 1.5
+    },
+    "facebook": {
+      "clicks": 5,
+      "subs": 0,
+      "weight": 0.5
+    }
+  },
+  "hooks": [
+    {
+      "id": "H2",
+      "text": "Final days before the 2027 vault locks.",
+      "score": 1.5
+    },
+    {
+      "id": "H1",
+      "text": "Behind the velvet curtain \u2014 exclusive access inside.",
+      "score": 1.2
+    },
+    {
+      "id": "H3",
+      "text": "VIP inner circle \u2014 claim your private invite now.",
+      "score": 1.0
+    }
+  ],
+  "last_evolved": "2026-12-28 06:56 UTC"
+}
