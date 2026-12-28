@@ -42,5 +42,8 @@
       "score": 1.0
     }
   ],
-  "last_evolved": "2026-12-28 07:09 UTC"
+  "last_evolved": "2026-12-28 07:09 UTC",
+  "gen": 4,
+  "fanvue_url": "https://fanvue.com",
+  "beacons_url": "https://beacons.ai"
 }
