@@ -26,8 +26,8 @@ deadline = datetime.date(2026, 12, 31)
 days_left = max(0, (deadline - datetime.date.today()).days)
 now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
 
-hub_utm = f"https://github.io{top_ch}&utm_medium=bio"
-fanvue_utm = f"https://fanvue.com{top_ch}&utm_medium=direct"
+hub_utm = "https://github.io" + top_ch + "&utm_medium=bio"
+fanvue_utm = "https://fanvue.com" + top_ch + "&utm_medium=direct"
 ref_link = "https://fanvue.com/signup?referral=FV-1N4NQ2"
 
 print("\n" + "█" * 58)
@@ -35,24 +35,19 @@ print(f"  DEZREBEL GOD MODE  //  BATTLE STATIONS ({now})")
 print(f"  PRIMARY STRIKE VECTOR: {top_ch.upper()}  |  CUTOFF: {days_left} DAYS LEFT")
 print("█" * 58)
 
-print("\n[1] BIO & PINNED LINK ARSENAL (COPY & PASTE)")
+print("\n[1] BIO & PINNED LINK ARSENAL")
 print("  Bio Line:   Vesper Vale // Digital Muse ⚡ Powered by @DezRebel")
-print(f"  Bio Link:   {hub_utm}")
-print(f"  Pinned Msg: VIP vault + exclusive drops live before Dec 31 -> {fanvue_utm}")
+print("  Bio Link:   " + hub_utm)
+print("  Pinned Msg: VIP vault + exclusive drops live before Dec 31 -> " + fanvue_utm)
 
-print(f"\n[2] 3 RAPID-FIRE VIDEO HOOKS (POST TO {top_ch.upper()} FIRST)")
+print("\n[2] 3 RAPID-FIRE VIDEO HOOKS (POST TO " + top_ch.upper() + " FIRST)")
 print('  • Hook 1: "Zero studio. Built on a phone. Watch what Vesper Vale just unlocked."')
 print('  • Hook 2: "POV: You caught Vesper\'s private vault before the Dec 31 lock."')
 print('  • Hook 3: "Everyone is sleeping on AI creators right now. Link in bio to see why."')
 print("  • Hashtags: " + " ".join(tags))
-
-print("\n[3] DM CLOSER AMMO (INSTANT REPLY TEMPLATES)")
-print(f'  • Fan Closer:  "Hey! Glad you stopped by 👀 My uncensored vault & custom drops are right here -> {fanvue_utm}"')
-print(f'  • Creator Ref: "Want to launch your own AI model before the Dec 31 ID cutoff? Use my fast-track code FV-1N4NQ2 -> {ref_link}"')
-
-print("\n[4] QUICK-LOG COMMANDS (RUN AFTER POSTING)")
-print(f"  • Log clicks:  win {top_ch} click 10")
-print(f"  • Log sub:     win {top_ch} sub")
-print(f"  • Log creator: win {top_ch} ref")
-print("  • 3-Day Pack:  batch   |   Full Stats: god")
+print("\n[3] DM CLOSER AMMO")
+print('  • Fan Closer:  "Hey! Glad you stopped by 👀 My uncensored vault & custom drops are right here -> ' + fanvue_utm + '"')
+print('  • Creator Ref: "Want to launch your own AI model before the Dec 31 ID cutoff? Use my fast-track code FV-1N4NQ2 -> ' + ref_link + '"')
+print("\n[4] DESTROYER COMMAND DECK")
+print("  play | batch | prompts | voice | render | win | god | brain")
 print("█" * 58 + "\n")

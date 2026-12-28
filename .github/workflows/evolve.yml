@@ -1,41 +1,28 @@
-name: DezRebel Brain 24/7 Cloud Evolution
-
+name: DezRebel Omega 24/7 Cloud Evolution
 on:
-  schedule:
-    - cron: '0 * * * *'
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
+schedule:
+- cron: '0 * * * '
+workflow_dispatch:
 permissions:
-  contents: write
-
+contents: write
 jobs:
-  evolve:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Run DezRebel Brain
-        run: |
-          mkdir -p ~/vesper-hub
-          cp -r . ~/vesper-hub/
-          python ~/vesper-hub/dezrebel_brain.py
-          cp -f ~/vesper-hub/index.html ./index.html
-          cp -f ~/vesper-hub/daily_pack.txt ./daily_pack.txt
-          mkdir -p ./data
-          cp -rf ~/vesper-hub/data/* ./data/ 2>/dev/null || true
-
-      - name: Commit and push evolved hub
-        run: |
-          git config user.name "DezRebel Bot"
-          git config user.email "bot@rebeldilldeer666.github.io"
-          git add index.html daily_pack.txt data/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Cloud Brain Evolution [skip ci]" && git push)
+evolve:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- uses: actions/setup-python@v5
+with:
+python-version: '3.11'
+- run: |
+mkdir -p ~/vesper-hub
+cp -r . ~/vesper-hub/
+python ~/vesper-hub/dezrebel_brain.py
+cp -f ~/vesper-hub/index.html ./index.html
+cp -f ~/vesper-hub/daily_pack.txt ./daily_pack.txt
+mkdir -p ./data
+cp -rf ~/vesper-hub/data/ ./data/ 2>/dev/null || true
+- run: |
+git config user.name "DezRebel Bot"
+git config user.email "bot@rebeldilldeer666.github.io"
+git add index.html daily_pack.txt data/
+git diff --quiet && git diff --staged --quiet || (git commit -m "Cloud Omega Evolution [skip ci]" && git push)
