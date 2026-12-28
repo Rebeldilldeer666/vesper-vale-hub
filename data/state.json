@@ -5,9 +5,9 @@
   "referrals": 0,
   "channels": {
     "tiktok": {
-      "clicks": 10,
+      "clicks": 15,
       "subs": 2,
-      "weight": 41.0
+      "weight": 46.0
     },
     "instagram": {
       "clicks": 10,
@@ -25,7 +25,13 @@
       "weight": 6.0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "time": "2026-12-28 02:00:56",
+      "channel": "tiktok",
+      "event": "+5 click(s)"
+    }
+  ],
   "referral_code": "FV-1N4NQ2",
   "generation": 3,
   "hooks": [
