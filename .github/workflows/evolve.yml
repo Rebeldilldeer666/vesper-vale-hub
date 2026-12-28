@@ -1,0 +1,26 @@
+name: Vesper 24/7 Cloud Evolution
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run Crawler & Autonomous Evolution
+        run: |
+          python crawler.py
+          python autopilot.py
+      - name: Commit & Push Cloud Evolution
+        run: |
+          git config user.name "VesperBot"
+          git config user.email "bot@https://github.com"
+          git add .
+          git commit -m "Cloud Auto-Evolve [skip ci]" || exit 0
+          git push

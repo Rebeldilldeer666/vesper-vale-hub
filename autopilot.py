@@ -160,5 +160,6 @@ subprocess.run(["git", "add", "."], check=False)
 subprocess.run(["git", "commit", "-m", f"GOD MODE Gen #{gen}"], check=False)
 subprocess.run(["git", "push", "-u", "origin", "main"], check=False)
 
-subprocess.run(["python", "autonomous_engine.py"], check=False)
+subprocess.run(["python", "crawler.py"], check=False)
+    subprocess.run(["python", "autonomous_engine.py"], check=False)
 print(f"\n⚡ [WARP SPEED GEN #{gen}] Live & deployed! Top Channel: {top_channel.upper()} | Spots Left: {spots_left}")
