@@ -5,8 +5,8 @@ os.makedirs("data", exist_ok=True)
 STATE_FILE = "data/state.json"
 
 defaults = {
-    "gen": 5,
-    "live_hub": "https://Rebeldilldeer666.github.io/vesper-vale-hub/",
+    "gen": 7,
+    "live_hub": "https://github.io",
     "fanvue_url": "https://fanvue.com",
     "referral_code": "FV-1N4NQ2",
     "referral_url": "https://fanvue.com",
@@ -31,7 +31,7 @@ for k, v in defaults.items():
     if k not in state or not isinstance(state[k], type(v)):
         state[k] = v
 
-state["live_hub"] = "https://Rebeldilldeer666.github.io/vesper-vale-hub/"
+state["live_hub"] = "https://github.io"
 state["fanvue_url"] = "https://fanvue.com"
 state["referral_code"] = "FV-1N4NQ2"
 state["referral_url"] = "https://fanvue.com"
@@ -47,7 +47,6 @@ ranked = sorted(
 )
 top_channel = ranked[0][0]
 total_clicks = sum(c.get("clicks", 0) for c in state["channels"].values())
-total_subs = sum(c.get("subs", 0) for c in state["channels"].values())
 spots_left = max(3, 19 - (gen % 12))
 
 hooks = [
@@ -68,40 +67,6 @@ utm_links = {}
 for ch, _ in ranked:
     utm_links[ch] = f"{state['fanvue_url']}?utm_source={ch}&utm_medium=bio&utm_campaign=gen{gen}"
 
-# 1. Autofill All Tracking Links
-with open("links.txt", "w") as f:
-    f.write(f"=== VESPER VALE AUTOFILLED LINKS (GEN #{gen}) ===\n")
-    f.write(f"LIVE HUB: {state['live_hub']}\n")
-    f.write(f"MAIN FANVUE VIP: {state['fanvue_url']}\n")
-    f.write(f"BEACONS HUB: {state['beacons_url']}\n")
-    f.write(f"CREATOR REFERRAL ({state['referral_code']}): {state['referral_url']}\n\n")
-    for ch, url in utm_links.items():
-        f.write(f"{ch.upper()} TRACKING: {url}\n")
-
-# 2. 10 Viral Hooks & Scripts
-with open("scripts.txt", "w") as f:
-    f.write(f"=== GOD MODE: 10 VIRAL HOOKS & SCRIPTS (GEN #{gen}) ===\n\n")
-    for idx, h in enumerate(hooks, 1):
-        f.write(f"HOOK #{idx}: {h}\n")
-    f.write("\n--- READY-TO-POST FORMATS ---\n")
-    f.write("• 7-SEC REEL/TIKTOK: Eye-contact loop + caption 'Link in bio before this gets taken down 🔗 #aigirl #virtualmodel #vespervale'\n")
-    f.write("• THREADS/FB ENGAGEMENT: 'Be honest: would you date an AI girl who replies in 2 seconds and never ghosts? 👀👇'\n")
-    f.write("• STORY POLL: 'Drop tonight's uncut set on VIP? [YES 🔥] [SEND LINK 👀]'\n")
-
-# 3. High-Converting Fanvue Tiers & Welcome Bundles
-with open("tiers.txt", "w") as f:
-    f.write("=== FANVUE SUBSCRIPTION TIERS & WELCOME BUNDLES ===\n\n")
-    f.write("[SUBSCRIPTION BIO DESCRIPTION]\n")
-    f.write("Welcome to Vesper Vale's Private World 🖤✨\n")
-    f.write("• Instant 24/7 1-on-1 DMs (I never leave you on read 💬)\n")
-    f.write("• Daily uncensored photo & video drops too spicy for socials 🔥\n")
-    f.write("• Free secret welcome gift sent straight to your inbox when you join 🎁\n\n")
-    f.write("[RECOMMENDED PRICING STRATEGY]\n")
-    f.write("• VIP Founder Tier: $9.99/mo (50% OFF first month = $4.99 to flood subscribers fast)\n")
-    f.write("• Welcome Mass-DM Bundle (Locked PPV): $15 for 8 exclusive photos + 30s voice intro\n")
-    f.write("• Late-Night VIP Upsell (Locked PPV): $29 for uncut 2-min private video\n")
-
-# 4. Build Warp-Speed Live HTML Page with Countdown & Urgency
 html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -136,7 +101,7 @@ html = f"""<!DOCTYPE html>
       <div>🔥 <b>{total_clicks + 140}</b> VIP Visits Today</div>
       <div>💋 <b>{spots_left}</b> Discount Spots Left</div>
     </div>
-    <div class="meta">GOD MODE GEN #{gen} • TOP ENGINE: {top_channel.upper()} • {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}</div>
+    <div class="meta">24/7 CLOUD GEN #{gen} • TOP ENGINE: {top_channel.upper()} • {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}</div>
   </div>
 <script>
   let sec = 899;
@@ -156,10 +121,13 @@ with open("index.html", "w") as f:
 with open(STATE_FILE, "w") as f:
     json.dump(state, f, indent=2)
 
-subprocess.run(["git", "add", "."], check=False)
-subprocess.run(["git", "commit", "-m", f"GOD MODE Gen #{gen}"], check=False)
-subprocess.run(["git", "push", "-u", "origin", "main"], check=False)
-
-subprocess.run(["python", "crawler.py"], check=False)
+if os.path.exists("crawler.py"):
+    subprocess.run(["python", "crawler.py"], check=False)
+if os.path.exists("autonomous_engine.py"):
     subprocess.run(["python", "autonomous_engine.py"], check=False)
-print(f"\n⚡ [WARP SPEED GEN #{gen}] Live & deployed! Top Channel: {top_channel.upper()} | Spots Left: {spots_left}")
+
+subprocess.run(["git", "add", "."], check=False)
+subprocess.run(["git", "commit", "-m", f"24/7 Cloud Gen #{gen}"], check=False)
+subprocess.run(["git", "push", "-u", "origin", "main", "--force"], check=False)
+
+print(f"\n⚡ [24/7 CLOUD GEN #{gen}] Synced & live at {state['live_hub']}")

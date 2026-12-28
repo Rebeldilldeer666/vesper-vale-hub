@@ -1,5 +1,5 @@
 === TODAY'S 15-MINUTE AUTONOMOUS CASH ROUTINE (MIDNIGHT CYBERPUNK) ===
-Live Hub: https://Rebeldilldeer666.github.io/vesper-vale-hub/ | Fanvue: https://fanvue.com[MIN 0–5: GENERATE & ANIMATE]
+Live Hub: https://github.io | Fanvue: https://fanvue.com[MIN 0–5: GENERATE & ANIMATE]
   1. Paste Shot #1 & #2 from today_prompts.txt into your image generator.
   2. Animate Shot #1 using Shot #5 (5-sec loop).
 
