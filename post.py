@@ -20,7 +20,7 @@ if not reels:
     reels = sorted(glob.glob(os.path.join(RENDER_DIR, "vesper_reel_*.mp4")), key=os.path.getmtime, reverse=True)
 
 latest_reel = reels[0]
-hub_link = "https://github.io" + top_ch + "&utm_medium=post"
+hub_link = "https://rebeldilldeer666.github.io/vesper-vale-hub/?utm_source=" + top_ch + "&utm_medium=post"
 
 caption = (
     "She's not real. The obsession is. Built 100% on a phone—unlock Vesper Vale's "
