@@ -128,6 +128,6 @@ if os.path.exists("autonomous_engine.py"):
 
 subprocess.run(["git", "add", "."], check=False)
 subprocess.run(["git", "commit", "-m", f"24/7 Cloud Gen #{gen}"], check=False)
-subprocess.run(["git", "push", "-u", "origin", "main", "--force"], check=False)
+subprocess.run(["git", "push", "-u", "origin", "main"], check=False)
 
 print(f"\n⚡ [24/7 CLOUD GEN #{gen}] Synced & live at {state['live_hub']}")
