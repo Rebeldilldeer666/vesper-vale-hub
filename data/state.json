@@ -5,9 +5,9 @@
   "referrals": 0,
   "channels": {
     "tiktok": {
-      "clicks": 15,
+      "clicks": 20,
       "subs": 2,
-      "weight": 46.0
+      "weight": 51.0
     },
     "instagram": {
       "clicks": 10,
@@ -28,6 +28,11 @@
   "history": [
     {
       "time": "2026-12-28 02:00:56",
+      "channel": "tiktok",
+      "event": "+5 click(s)"
+    },
+    {
+      "time": "2026-12-28 02:02:47",
       "channel": "tiktok",
       "event": "+5 click(s)"
     }
