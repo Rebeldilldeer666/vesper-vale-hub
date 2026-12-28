@@ -3,24 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vesper Vale | Official VIP Hub</title>
+<title>Vesper Vale | DezRebel Hub</title>
 <style>
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:radial-gradient(circle at top,#380949,#070709 75%); color:#fff; text-align:center; padding:20px 14px; }
-  .card { max-width:440px; margin:0 auto; background:rgba(255,255,255,0.06); border:1px solid rgba(255,42,133,0.35); border-radius:24px; padding:24px 18px; box-shadow:0 20px 60px rgba(255,42,133,0.2); }
-  .badge { display:inline-block; background:#ff2a85; color:#fff; font-size:11px; font-weight:800; padding:5px 12px; border-radius:99px; letter-spacing:0.6px; margin-bottom:10px; }
-  .urgency { background:rgba(255,106,0,0.16); border:1px solid rgba(255,106,0,0.4); color:#ffb380; font-size:12px; font-weight:700; padding:8px; border-radius:12px; margin-bottom:16px; }
-  h1 { margin:4px 0 8px; font-size:30px; letter-spacing:-0.5px; }
-  p.hook { color:#f4f4f5; font-size:15px; line-height:1.5; margin-bottom:20px; }
-  .btn { display:block; text-decoration:none; font-weight:800; font-size:16px; padding:16px; border-radius:14px; margin-bottom:12px; }
-  .btn-primary { background:linear-gradient(90deg,#ff2a85,#ff6a00); color:#fff; box-shadow:0 8px 28px rgba(255,42,133,0.5); }
-  .btn-secondary { background:rgba(255,255,255,0.09); color:#fff; border:1px solid rgba(255,255,255,0.18); }
-  .stats { display:flex; justify-content:space-around; background:rgba(0,0,0,0.35); border-radius:12px; padding:10px; margin-top:16px; font-size:12px; color:#d4d4d8; }
-  .meta { font-size:10px; color:#71717a; margin-top:14px; }
+  body { background:#09090b; color:#f4f4f5; font-family:system-ui,sans-serif; text-align:center; padding:32px 16px; }
+  .card { max-width:440px; margin:0 auto; background:#18181b; border:1px solid #27272a; border-radius:16px; padding:24px; }
+  h1 { font-size:1.6rem; margin-bottom:4px; }
+  p { color:#a1a1aa; font-size:0.95rem; margin-bottom:20px; }
+  a.btn { display:block; background:#e11d48; color:#fff; text-decoration:none; font-weight:700; padding:14px; border-radius:10px; margin:12px 0; }
+  a.btn.alt { background:#27272a; border:1px solid #3f3f46; }
+  .foot { font-size:0.75rem; color:#71717a; margin-top:20px; }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="badge">● ONLINE NOW • REPLYING IN DMs</div>
     <h1>Vesper Vale</h1>
     <div class="urgency">⚡ FOUNDER OFFER: Only 9 VIP spots left • Resets in <span id="timer">14:59</span></div>
     <p class="hook">Secret founder discount active right now — tap below before the timer resets ⚡</p>
@@ -34,14 +29,5 @@
     </div>
     <div class="meta">24/7 CLOUD GEN #10 • TOP ENGINE: TIKTOK • 2026-12-28 07:28 UTC</div>
   </div>
-<script>
-  let sec = 899;
-  setInterval(() => {
-    if (sec > 0) sec--;
-    let m = String(Math.floor(sec / 60)).padStart(2, '0');
-    let s = String(sec % 60).padStart(2, '0');
-    document.getElementById('timer').textContent = m + ':' + s;
-  }, 1000);
-</script>
 </body>
 </html>

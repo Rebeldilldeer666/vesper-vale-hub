@@ -7,22 +7,22 @@
     "tiktok": {
       "clicks": 10,
       "subs": 2,
-      "weight": 2.5
+      "weight": 41
     },
     "instagram": {
       "clicks": 10,
       "subs": 1,
-      "weight": 1.5
+      "weight": 26
     },
     "threads": {
       "clicks": 10,
       "subs": 1,
-      "weight": 1.5
+      "weight": 26
     },
     "facebook": {
       "clicks": 5,
       "subs": 0,
-      "weight": 0.5
+      "weight": 6
     }
   },
   "hooks": [
@@ -47,5 +47,12 @@
   "fanvue_url": "https://fanvue.com",
   "beacons_url": "https://beacons.ai",
   "live_hub": "https://github.io",
-  "referral_url": "https://fanvue.com"
+  "referral_url": "https://fanvue.com",
+  "brand": "DezRebel Media",
+  "links": {
+    "fanvue": "https://www.fanvue.com/vesper_vail",
+    "beacons": "https://beacons.ai/dezrebel",
+    "referral": "https://fanvue.com/signup?referral=FV-1N4NQ2",
+    "hub": "https://rebeldilldeer666.github.io/vesper-vale-hub/"
+  }
 }
