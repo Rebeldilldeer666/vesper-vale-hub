@@ -1,0 +1,16 @@
+=== VESPER VALE AI IMAGE & VIDEO PROMPTS (FLUX / COMFYUI / FREE GENERATORS) ===
+
+[MASTER CHARACTER ANCHOR — PASTE AT THE START OF EVERY PROMPT]
+Portrait of Vesper Vale, a striking 23-year-old woman with dark raven hair, subtle violet-tinted eyes, soft porcelain skin, confident alluring gaze, cinematic studio lighting, shot on 85mm lens, f/1.8, ultra-detailed skin texture, photorealistic, 8k
+
+1. TIKTOK / REELS VIRAL HOOK PHOTO (HIGH CTR):
+[MASTER CHARACTER ANCHOR], sitting in a dimly lit luxury cyberpunk bedroom with soft magenta and warm amber neon rim lighting, wearing a sleek black satin slip top, leaning slightly toward the camera with a playful half-smile, shallow depth of field.
+
+2. INSTAGRAM FEED "GIRLFRIEND EXPERIENCE" (GFE) SELFIE:
+[MASTER CHARACTER ANCHOR], natural morning sunlight streaming through sheer curtains, cozy oversized knit sweater slipping off one shoulder, holding an iced coffee, candid smartphone selfie aesthetic, warm golden hour glow, authentic film grain.
+
+3. FANVUE VIP TEASER (MYSTERY & FOMO):
+[MASTER CHARACTER ANCHOR], moody chiaroscuro lighting, dark velvet armchair, wearing elegant black lace, looking over her shoulder toward the camera, dramatic shadows, luxury editorial photography.
+
+4. IMAGE-TO-VIDEO MOTION PROMPT (KLING / LUMA / WAN / RUNWAY — 5 SEC LOOP):
+Subtle slow-motion movement: she blinks slowly, tilts her head slightly toward the camera, gives a soft knowing smirk, subtle hair movement from a gentle breeze, smooth 24fps cinematic camera push-in, maintain exact facial consistency.
